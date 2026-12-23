@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Changelog — MCP Atlas',
   description: 'Recently added and updated MCP case studies on MCP Atlas.',
   openGraph: {
-    images: [{ url: '/api/og?title=Changelog+%E2%80%94+What%27s+New&type=page', width: 1200, height: 630 }],
+    images: [{ url: '/changelog/opengraph-image', width: 1200, height: 630 }],
   },
 }
 

@@ -5,22 +5,24 @@ export async function generateStaticParams() {
   return getPatternSlugs().map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const p = await getPatternBySlug(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const p = await getPatternBySlug(slug)
   return {
     title: `${p.title} — Architecture Pattern`,
     description: p.summary,
     openGraph: {
       title: `${p.title} — MCP Atlas`,
       description: p.summary,
-      images: [{ url: `/api/og?title=${encodeURIComponent(p.title)}&type=pattern`, width: 1200, height: 630 }],
+      images: [{ url: `/patterns/${slug}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image' },
   }
 }
 
-export default async function PatternDetailPage({ params }: { params: { slug: string } }) {
-  const p = await getPatternBySlug(params.slug)
+export default async function PatternDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const p = await getPatternBySlug(slug)
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-xs text-navy-400 mb-6 flex items-center gap-1.5">

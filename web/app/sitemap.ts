@@ -23,3 +23,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cases, ...servers, ...patterns, ...reports,
   ]
 }
+
+export const dynamic = 'force-static'

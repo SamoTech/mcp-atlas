@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Stack Mapper — MCP Atlas',
   description: 'Map your MCP stack against public reference architectures and see how you compare.',
   openGraph: {
-    images: [{ url: '/api/og?title=Stack+Mapper&type=page', width: 1200, height: 630 }],
+    images: [{ url: '/stack/opengraph-image', width: 1200, height: 630 }],
   },
 }
 

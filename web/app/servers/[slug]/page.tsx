@@ -5,22 +5,24 @@ export async function generateStaticParams() {
   return getServerSlugs().map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const s = await getServerBySlug(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const s = await getServerBySlug(slug)
   return {
     title: `${s.title} — MCP Server`,
     description: `Enterprise MCP server profile for ${s.title}. Category: ${s.category}.`,
     openGraph: {
       title: `${s.title} — MCP Atlas`,
       description: `Enterprise MCP server · ${s.category}`,
-      images: [{ url: `/api/og?title=${encodeURIComponent(s.title)}&type=server`, width: 1200, height: 630 }],
+      images: [{ url: `/servers/${slug}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image' },
   }
 }
 
-export default async function ServerDetailPage({ params }: { params: { slug: string } }) {
-  const s = await getServerBySlug(params.slug)
+export default async function ServerDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const s = await getServerBySlug(slug)
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-xs text-navy-400 mb-6 flex items-center gap-1.5">

@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://mcp-atls.vercel.app'),
   title: { default: 'MCP Atlas', template: '%s — MCP Atlas' },
   description: 'The definitive registry of real-world enterprise MCP deployments.',
   openGraph: {

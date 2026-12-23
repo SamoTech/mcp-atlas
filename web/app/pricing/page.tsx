@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Pricing — MCP Atlas',
   description: 'Free public registry + Pro private workspaces for enterprise teams.',
   openGraph: {
-    images: [{ url: '/api/og?title=Pricing&type=page', width: 1200, height: 630 }],
+    images: [{ url: '/pricing/opengraph-image', width: 1200, height: 630 }],
   },
 }
 

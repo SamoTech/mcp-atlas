@@ -8,22 +8,24 @@ export async function generateStaticParams() {
   return getCaseSlugs().map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const c = await getCaseBySlug(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const c = await getCaseBySlug(slug)
   return {
     title: c.title,
     description: `Evidence score ${c.score}/10 · ${c.source_count} sources · ${c.named_systems_count} named systems`,
     openGraph: {
       title: `${c.title} — MCP Atlas`,
       description: `Evidence score ${c.score}/10 · ${c.tags.join(', ')}`,
-      images: [{ url: `/api/og?title=${encodeURIComponent(c.title)}&score=${c.score}&type=case`, width: 1200, height: 630 }],
+      images: [{ url: `/cases/${slug}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image' },
   }
 }
 
-export default async function CaseDetailPage({ params }: { params: { slug: string } }) {
-  const c = await getCaseBySlug(params.slug)
+export default async function CaseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const c = await getCaseBySlug(slug)
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-xs text-navy-400 mb-6 flex items-center gap-1.5">
