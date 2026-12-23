@@ -34,3 +34,5 @@ export async function GET() {
     headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
   })
 }
+
+export const dynamic = 'force-static'

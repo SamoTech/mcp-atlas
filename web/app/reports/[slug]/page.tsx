@@ -5,22 +5,24 @@ export async function generateStaticParams() {
   return getReportSlugs().map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const r = await getReportBySlug(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const r = await getReportBySlug(slug)
   return {
     title: `${r.title} — MCP Atlas Report`,
     description: `${r.title}${r.date ? ' · ' + r.date : ''}`,
     openGraph: {
       title: r.title,
       description: `MCP Atlas Research Report${r.date ? ' · ' + r.date : ''}`,
-      images: [{ url: `/api/og?title=${encodeURIComponent(r.title)}&type=page`, width: 1200, height: 630 }],
+      images: [{ url: `/reports/${slug}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: { card: 'summary_large_image' },
   }
 }
 
-export default async function ReportDetailPage({ params }: { params: { slug: string } }) {
-  const r = await getReportBySlug(params.slug)
+export default async function ReportDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const r = await getReportBySlug(slug)
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <nav className="text-xs text-navy-400 mb-6 flex items-center gap-1.5">

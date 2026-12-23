@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Compare Cases — MCP Atlas',
   description: 'Compare two enterprise MCP case studies side by side.',
   openGraph: {
-    images: [{ url: '/api/og?title=Compare+Cases&type=page', width: 1200, height: 630 }],
+    images: [{ url: '/compare/opengraph-image', width: 1200, height: 630 }],
   },
 }
 

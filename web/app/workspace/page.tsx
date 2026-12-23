@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Private Workspace — MCP Atlas',
   description: 'Map your internal MCP stack, add private case studies, and export compliance-ready architecture reports.',
   openGraph: {
-    images: [{ url: '/api/og?title=Private+Workspace&type=page', width: 1200, height: 630 }],
+    images: [{ url: '/workspace/opengraph-image', width: 1200, height: 630 }],
   },
 }
 

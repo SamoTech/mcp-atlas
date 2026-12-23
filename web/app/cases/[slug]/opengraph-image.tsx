@@ -10,9 +10,10 @@ export async function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }))
 }
 
-export default async function OgImage({ params }: { params: { slug: string } }) {
+export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
   const cases = await getAllCases()
-  const c = cases.find((x) => x.slug === params.slug)
+  const c = cases.find((x) => x.slug === slug)
 
   const title = c?.title ?? 'MCP Atlas Case Study'
   const score = Math.min(Math.max(c?.score ?? 0, 0), 5)
@@ -121,3 +122,5 @@ export default async function OgImage({ params }: { params: { slug: string } }) 
     { ...size }
   )
 }
+
+export const dynamic = 'force-static'
